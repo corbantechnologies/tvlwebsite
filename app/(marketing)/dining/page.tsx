@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Utensils, ArrowRight } from 'lucide-react';
 import OptimizedImage from '@/components/ui/OptimizedImage';
 import DiningInquiryModal from '@/components/DiningInquiryModal';
+import { SHOW_DINING_INQUIRY_FORMS } from '@/lib/diningInquiry';
 import { DINING } from '@/lib/data';
 
 export default function DiningPage() {
@@ -99,6 +100,8 @@ export default function DiningPage() {
                   </div>
                 </div>
 
+                {/* "Reserve" button hidden with the inquiry forms for now (31 Dec 2026). See lib/diningInquiry.ts. */}
+                {SHOW_DINING_INQUIRY_FORMS && (
                 <div className="pt-4 flex flex-wrap gap-3">
                   <button
                     onClick={() => handleOpenInquiry(venue.id, venue.title || venue.name)}
@@ -108,18 +111,21 @@ export default function DiningPage() {
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
+                )}
               </div>
             </div>
           ))}
         </div>
       </div>
 
+      {SHOW_DINING_INQUIRY_FORMS && (
       <DiningInquiryModal
         isOpen={isDiningInquiryOpen}
         onClose={() => setIsDiningInquiryOpen(false)}
         defaultVenue={selectedVenueKey}
         venueName={selectedVenueTitle}
       />
+      )}
     </div>
   );
 }
