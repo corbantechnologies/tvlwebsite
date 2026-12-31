@@ -20,6 +20,7 @@ import { motion } from "motion/react";
 import { DiningExperience } from "@/types";
 import OptimizedImage from "./OptimizedImage";
 import { repeatText } from '@/lib/eventSchedule';
+import { SHOW_DINING_INQUIRY_FORMS } from "@/lib/diningInquiry";
 
 interface DiningDetailProps {
   dining: DiningExperience;
@@ -370,6 +371,10 @@ function DiningDetailContent({ dining, onBack, onSelectDining, allDinings }: Din
             </div>
           </div>
 
+          {/* Inquiry form hidden for now (31 Dec 2026) while some issues are sorted out.
+              Set SHOW_DINING_INQUIRY_FORMS in lib/diningInquiry.ts to true to bring it back. */}
+          {SHOW_DINING_INQUIRY_FORMS && (
+          <>
           {/* Interactive Reservation Form */}
           <div className="bg-white border border-stone-200 rounded-none shadow-sm overflow-hidden relative" id="dining-reservation-widget">
             <div className="bg-brand-dark text-white px-6 py-4">
@@ -617,6 +622,8 @@ function DiningDetailContent({ dining, onBack, onSelectDining, allDinings }: Din
               </motion.div>
             )}
           </div>
+          </>
+          )}
         </div>
       </div>
 
